@@ -1,0 +1,30 @@
+<?php
+// Images livrées avec le site. Pour en ajouter ou en retirer sans toucher au code : /admin, rubrique Galerie.
+$w = fn($slug, $family, $w, $h, $ar, $fr) => ['slug' => $slug, 'family' => $family, 'w' => $w, 'h' => $h, 'title' => ['ar' => $ar, 'fr' => $fr]];
+return [
+    $w('cards', 'papier', 1200, 800, 'بطاقات أعمال بطباعة حرارية وحواف ملوّنة', 'Cartes de visite, dorure à chaud et tranche colorée'),
+    $w('invite', 'ceremonies', 960, 1200, 'دعوة زفاف وظرف بختم شمعي', 'Faire-part et enveloppe au cachet de cire'),
+    $w('store', 'signaletique', 1200, 800, 'واجهة مخبزة ومظلّة مخطّطة', 'Façade de boulangerie et store rayé'),
+    $w('boxes', 'packaging', 960, 1200, 'علب مطويّة بأربعة ألوان', 'Boîtes pliantes en quatre teintes'),
+    $w('tote', 'textile', 960, 1200, 'حقيبة قماش بطباعة حريرية', 'Sac en toile sérigraphié'),
+    $w('vehicle', 'vehicules', 1200, 800, 'تغليف عربة توزيع', 'Habillage d’un fourgon de livraison'),
+    $w('fan', 'atelier', 1200, 800, 'مروحة ألوان الورشة', 'Nuancier de l’atelier'),
+    $w('mugs', 'cadeaux', 960, 960, 'أكواب خزفية مطبوعة', 'Tasses en céramique imprimées'),
+    $w('oil', 'packaging', 960, 1200, 'ملصق وعلبة لزيت الزيتون', 'Étiquette et étui pour huile d’olive'),
+    $w('broch', 'papier', 1200, 800, 'كتيّب مفتوح على صفحتين', 'Brochure ouverte sur sa double page'),
+    $w('night', 'signaletique', 1200, 800, 'حروف بإضاءة خلفية', 'Lettres rétroéclairées'),
+    $w('welcome', 'ceremonies', 960, 1200, 'لوحة ترحيب على حامل خشبي', 'Panneau d’accueil sur chevalet'),
+    $w('rolls', 'grand-format', 960, 1200, 'رول أب للاستقبال والمعارض', 'Roll-ups pour accueil et salons'),
+    $w('notes', 'papier', 960, 1200, 'دفاتر بغلاف قماشي', 'Carnets reliés en toile'),
+    $w('gift', 'cadeaux', 1200, 960, 'علبة ترحيب للمؤسسات', 'Coffret d’accueil pour entreprise'),
+    $w('tee', 'textile', 960, 1200, 'قميص قطني بطباعة على الصدر', 'Tee-shirt en coton marqué à la poitrine'),
+    $w('bags', 'packaging', 960, 1200, 'أكياس ورقية للمحلّات', 'Sacs de boutique en papier'),
+    $w('posters', 'grand-format', 1200, 800, 'ملصقات مؤطّرة', 'Affiches encadrées'),
+    $w('table', 'ceremonies', 960, 960, 'قائمة طعام على مائدة العشاء', 'Menu posé sur la table du dîner'),
+    $w('trophy', 'cadeaux', 960, 1200, 'درع تكريم من الكريستال', 'Trophée en cristal'),
+    $w('vinyl', 'atelier', 960, 1200, 'لفّات فينيل', 'Rouleaux de vinyle'),
+    $w('labels', 'packaging', 960, 960, 'بكرة ملصقات', 'Rouleau d’étiquettes'),
+    $w('flat', 'papier', 960, 1200, 'ورق مراسلات وظرف وبطاقات', 'Papier à en-tête, enveloppe et cartes'),
+    $w('plaque', 'signaletique', 960, 960, 'لوحة استقبال ورقم طابق', 'Plaque d’accueil et numéro d’étage'),
+    $w('stacks', 'atelier', 960, 960, 'أوراق ملوّنة قبل القصّ', 'Papiers teintés avant la coupe'),
+];

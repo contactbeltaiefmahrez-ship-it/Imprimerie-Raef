@@ -1,0 +1,6 @@
+Polices sous licence SIL Open Font License 1.1 (https://openfontlicense.org), réduites aux caractères utiles au site :
+
+Alyamama            Copyright 2025 The Alyamama Project Authors (https://github.com/Mestaratype/AlYamama)
+Ysabeau Office      Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)
+Aref Ruqaa          Copyright 2015-2021 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10.
+Ibarra Real Nova    Copyright 2007 The Ibarra Real Nova Project Authors (https://github.com/googlefonts/ibarrareal)

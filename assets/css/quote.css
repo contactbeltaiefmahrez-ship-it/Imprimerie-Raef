@@ -1,0 +1,85 @@
+/* ─── Demande de devis : le formulaire sur le mur, la feuille à côté ─── */
+.page-quote { --mist: var(--rose-2); }
+.page-quote body { background: var(--mist); }
+.studio { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; transition: opacity 1s; }
+.staged .studio { opacity: 1; }
+.desk { position: relative; min-height: 100svh; padding: calc(var(--bar) + 4vh) var(--gut) 110px; }
+.desk form { position: relative; max-width: 38rem; }
+.plain > * + * { margin-top: 1em; }
+.road { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--soft); font-size: var(--t-s); min-height: 30px; }
+.road ol { display: flex; gap: 6px; padding: 0; list-style: none; }
+.road li { width: 30px; height: 1.6px; background: var(--ink); opacity: 0.22; transition: opacity 0.6s; }
+.road li.on { opacity: 1; }
+[data-at='5'] .road { visibility: hidden; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+.desk form > fieldset > legend { padding: 0; margin-bottom: 0.55em; font-size: var(--t-xl); font-weight: 300; line-height: 1.3; outline: 0; }
+
+.picks li { border-top: 1px solid var(--line); }
+.picks li:last-child { border-bottom: 1px solid var(--line); }
+.picks button { display: flex; align-items: center; gap: 20px; width: 100%; min-height: 58px; padding: 6px 0 8px; text-align: start; font-size: var(--t-l); line-height: 1.35; transition: padding 0.55s var(--slow); }
+.picks .ink { flex: none; width: 6.4rem; font-size: 2rem; line-height: 1.3; }
+.picks button[aria-pressed='true'] { padding-inline-start: 16px; box-shadow: inset calc(2px * var(--dir)) 0 0 var(--ink); }
+@media (hover: hover) { .picks button:hover { padding-inline-start: 14px; } }
+
+.grid { display: grid; gap: 24px 30px; align-items: start; }
+.field > label, .field > legend, .dims label { display: block; color: var(--soft); font-size: var(--t-s); line-height: 1.5; }
+.field > legend { padding: 0; }
+.maybe { opacity: 0.85; }
+.maybe::before { content: '('; }
+.maybe::after { content: ')'; }
+.field :is(input:not([type='checkbox'], [type='file']), select, textarea) { width: 100%; min-height: 50px; padding: 4px 2px 6px; background: transparent; border: 0; border-bottom: 1px solid rgb(22 22 22 / 0.55); border-radius: 0; font-size: var(--t-l); font-weight: 400; line-height: 1.4; appearance: none; }
+.field textarea { resize: vertical; font-size: var(--t-m); }
+.field [dir='ltr'] { text-align: start; }
+:root[dir='rtl'] .field [dir='ltr'] { text-align: right; }
+.field ::placeholder { color: var(--soft); opacity: 0.75; font-weight: 300; }
+.field :is(input, select, textarea):focus { outline: 0; border-bottom: 2px solid var(--ink); padding-bottom: 5px; }
+.field [aria-invalid='true'] { border-color: #b00020; }
+.field select { background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 9px) 55% / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 3px) 55% / 6px 6px no-repeat; padding-inline-end: 26px; }
+:root[dir='rtl'] .field select { background-position: 3px 55%, 9px 55%; }
+.dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 0 24px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.chips span { display: block; padding: 9px 18px 11px; border: 1px solid rgb(22 22 22 / 0.45); line-height: 1.3; transition: background 0.35s, color 0.35s; }
+.chips input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chips input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
+.hint { color: var(--soft); font-size: var(--t-s); }
+.err { color: #b00020; font-size: var(--t-s); font-weight: 500; }
+.err:empty { display: none; }
+.err.big { margin-top: 14px; }
+.file label { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 18px; cursor: pointer; overflow-wrap: anywhere; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within .btn { outline: 2px solid var(--ink); outline-offset: 4px; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.ref { display: flex; align-items: center; gap: 16px; margin: 14px 0 0; }
+.ref[hidden] { display: none; }
+.ref img { width: 64px; height: 64px; object-fit: cover; }
+.ref figcaption { display: flex; flex-wrap: wrap; gap: 0 14px; line-height: 1.5; font-size: var(--t-s); }
+.ref figcaption > span { flex-basis: 100%; color: var(--soft); }
+.ref strong { font-weight: 500; }
+
+.sum > div { display: grid; grid-template-columns: minmax(6.5rem, 3fr) 7fr auto; gap: 4px 18px; align-items: baseline; padding: 11px 0 13px; border-top: 1px solid var(--line); }
+.sum dt { color: var(--soft); font-size: var(--t-s); }
+.sum dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.sum .link { font-size: var(--t-s); font-weight: 400; color: var(--soft); }
+.sum + .hint { border-top: 1px solid var(--line); padding-top: 12px; }
+.desk .go { margin-block: 26px 16px; }
+.moves { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
+.moves:not(:has(> :not([hidden]))) { display: none; }
+[data-at='5'] legend { font-size: var(--t-xxl) !important; }
+
+@media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } .grid > .full { grid-column: 1 / -1; } }
+@media (min-width: 900px) {
+  .desk { display: flex; flex-direction: column; justify-content: center; }
+  .desk form { width: 44vw; }
+}
+/* Téléphone : la feuille glisse sous l’en-tête, son haut dépasse derrière le formulaire */
+.tall .top::before { opacity: 1; }
+.tall[data-at='5'] .top::before { opacity: 0; }
+.tall .desk { padding: calc(var(--bar) + 25svh) 0 0; }
+.tall .desk form { max-width: none; min-height: 72svh; padding: 22px var(--gut) 120px; background: var(--paper); box-shadow: 0 -26px 44px -30px rgb(22 22 22 / 0.5); }
+.tall[data-at='5'] .desk form { background: none; box-shadow: none; padding-top: 0; }
+.tall[data-at='5'] .desk { padding-top: calc(var(--bar) + 12svh); }
+:is(.no-gl, .no-js) .desk { background: var(--paper); }
+:is(.no-gl, .no-js) .desk form { margin-inline: auto; }
