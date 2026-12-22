@@ -25,6 +25,14 @@ export const memo = {
     }
   },
 };
+/** Met l’adresse à jour sans recharger la page. Certains navigateurs le refusent à un fichier ouvert depuis le disque. */
+export const address = (to) => {
+  try {
+    history.replaceState(null, '', to);
+  } catch {
+    /* l’adresse reste celle d’arrivée */
+  }
+};
 /** Nom écrit par le visiteur, sinon celui de la maison. */
 export const name = () => memo.get('name') || site.mark;
 
@@ -32,12 +40,23 @@ const FACES = ['400 60px Ruqaa', 'italic 500 60px Ibarra', '400 30px Alyamama', 
 /** Attend les polices utiles à ce texte, sans jamais bloquer plus de deux secondes et demie. */
 export const fontsFor = (text) => Promise.race([Promise.all(FACES.map((f) => document.fonts.load(f, text))), wait(2500)]).catch(() => null);
 
+/** index.html ouvert d’un double-clic : ni fetch ni image du disque dans WebGL. Un script apporte alors les formes et la planche ; il sert aussi là où un hébergement refuse les .bin. */
+const unpack = () =>
+  new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = site.pack;
+    s.onload = () => ok(Object.assign(site, window.raef));
+    s.onerror = () => no(new Error(`${site.pack} introuvable`));
+    document.head.append(s);
+  });
+
 /** Ouvre le studio 3D dans un canevas. Renvoie null si l’appareil ne sait pas le faire. */
 export async function openStudio(canvas) {
   try {
     if (new URLSearchParams(location.search).has('sans3d')) throw new Error('3D désactivée');
+    if (site.pack && !location.protocol.startsWith('http')) await unpack();
     const [{ Studio }] = await Promise.all([import('../paper/studio.js'), fontsFor(name() + site.words.lead)]);
-    const stage = new Studio(canvas, { rtl, name: name(), words: site.words, assets: { objects: site.objects, drape: site.drape } });
+    const stage = new Studio(canvas, { rtl, name: name(), words: site.words, assets: { objects: site.objects, drape: site.drape, spare: site.pack && unpack } });
     canvas.addEventListener('webglcontextlost', () => {
       stage.lost = true;
       root.classList.remove('staged');

@@ -39,6 +39,7 @@ $$('[data-swap]').forEach((a) =>
     a.href = to.href;
   }),
 );
+$('[data-year]').textContent = new Date().getFullYear(); // index.html garde sinon l’année où il a été écrit
 $('[data-up]')?.addEventListener('click', (e) => {
   e.preventDefault();
   loop.go(0);

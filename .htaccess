@@ -2,14 +2,18 @@ Options -Indexes
 AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
+  DirectoryIndex index.php index.html
   RewriteEngine On
   RewriteRule ^(app|storage|tools)(/|$) - [F,L]
+  # index.html et pages/ : ici, leurs adresses mènent aux pages vivantes
+  RewriteRule \.html$ index.php [L]
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
   RewriteRule ^ index.php [L]
 </IfModule>
 <IfModule !mod_rewrite.c>
-  FallbackResource index.php
+  # sans réécriture d’adresses, la version HTML tient seule
+  DirectoryIndex index.html
 </IfModule>
 
 <IfModule mod_mime.c>

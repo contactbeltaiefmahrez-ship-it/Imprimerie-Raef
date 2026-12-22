@@ -1,7 +1,7 @@
 // Galerie : filtrer sans coupure, regarder de près, passer d’une image à l’autre.
 import { coarse, still } from './core/loop.js';
 import { clamp } from './core/math.js';
-import { $, $$, dir } from './core/site.js';
+import { $, $$, address, dir } from './core/site.js';
 
 const items = $$('[data-hang] li');
 const buttons = $$('[data-show]');
@@ -30,7 +30,7 @@ function show(family, push = true) {
     const url = new URL(location.href);
     family ? url.searchParams.set('f', family) : url.searchParams.delete('f');
     url.hash = '';
-    history.replaceState(null, '', url);
+    address(url);
   }
   $(`[data-show="${family}"]`).scrollIntoView({ block: 'nearest', inline: 'center', behavior: still.matches ? 'instant' : 'smooth' });
 }
@@ -75,7 +75,7 @@ function open(li) {
     viewer.showModal();
     document.documentElement.classList.add('locked');
   });
-  history.replaceState(null, '', `#${li.id}`);
+  address(`#${li.id}`);
 }
 function shut() {
   const im = $('img', items[at]);
@@ -87,7 +87,7 @@ function shut() {
 }
 viewer.addEventListener('close', () => {
   document.documentElement.classList.remove('locked');
-  history.replaceState(null, '', location.pathname + location.search);
+  address(location.pathname + location.search);
   link(items[at]).focus({ preventScroll: false });
 });
 viewer.addEventListener('cancel', (e) => {
@@ -107,7 +107,7 @@ function turn(step) {
   const list = visible();
   const next = list[(list.indexOf(items[at]) + step + list.length) % list.length];
   fill(next);
-  history.replaceState(null, '', `#${next.id}`);
+  address(`#${next.id}`);
   if (still.matches) return;
   big.style.viewTransitionName = '';
   big.animate([{ opacity: 0, transform: `translateX(${step * 46 * dir}px) rotate(${step * 0.8 * dir}deg)` }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(0.22, 0.8, 0.24, 1)' });

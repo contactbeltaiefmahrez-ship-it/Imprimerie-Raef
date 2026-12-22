@@ -1,9 +1,3 @@
-/* ─── Polices ─── */
-@font-face { font-family: Ysabeau; src: url(../fonts/ysabeau-la.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; }
-@font-face { font-family: Alyamama; src: url(../fonts/alyamama-ar.woff2) format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: Ruqaa; src: url(../fonts/ruqaa-ar.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Ibarra; src: url(../fonts/ibarra-la.woff2) format('woff2'); font-style: italic; font-weight: 400 700; font-display: swap; }
-
 /* ─── Couleurs, tailles et rythme : tout se règle ici ─── */
 :root {
   /* les trois couleurs du logo : citron #d9fc03, fuchsia #fd027d, noir */

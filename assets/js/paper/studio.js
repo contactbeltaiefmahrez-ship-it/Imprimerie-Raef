@@ -76,15 +76,20 @@ export class Studio {
 
   /* ───────────── Ressources ───────────── */
 
-  async #load({ objects, drape }) {
+  async #load({ objects, drape, spare }) {
     // binaire sur un serveur ordinaire ; en base 64 dans un .json là où les binaires ne sont pas servis
     const get = async (u) => {
       const r = await fetch(u);
-      if (!r.ok) throw new Error(`${r.status} ${u}`);
+      if (!r.ok || r.headers.get('content-type')?.includes('html')) throw new Error(`${r.status} ${u}`);
       return u.endsWith('.json') ? Uint8Array.from(atob(await r.json()), (c) => c.charCodeAt(0)).buffer : r.arrayBuffer();
     };
     try {
-      const [a, b] = await Promise.all([get(objects), get(drape)]);
+      const both = (o, d) => Promise.all([get(o), get(d)]);
+      const [a, b] = await both(objects, drape).catch(async (e) => {
+        if (!spare) throw e;
+        const s = await spare();
+        return both(s.objects, s.drape);
+      });
       const { gl } = this;
       const q = new Int16Array(b);
       const f = new Float32Array((q.length / 3) * 4);

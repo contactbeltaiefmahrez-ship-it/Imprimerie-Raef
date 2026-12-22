@@ -13,7 +13,7 @@ ini_set('display_errors', PHP_SAPI === 'cli-server' ? '1' : '0');
 require __DIR__ . '/lib/store.php';
 require __DIR__ . '/lib/quote.php';
 
-/** État de la requête en cours. `depth` n’est rempli que pendant l’export statique. */
+/** État de la requête en cours. `depth` n’est rempli que pour la version HTML (tools/export.php) : c’est le nombre de dossiers à remonter. */
 final class Ctx
 {
     public static string $lang = 'fr';
@@ -74,8 +74,14 @@ function request_path(): string
 /** Adresse d’une page : url('services/papier'), ou dans l’autre langue : url('galerie', 'fr'). */
 function url(string $page = '', ?string $lang = null): string
 {
-    $path = trim(($lang ?? Ctx::$lang) . '/' . $page, '/') . '/';
-    return Ctx::$depth === null ? base_path() . "/$path" : str_repeat('../', Ctx::$depth) . $path . 'index.html';
+    $lang ??= Ctx::$lang;
+    if (Ctx::$depth !== null) return str_repeat('../', Ctx::$depth) . html_file($page, $lang);
+    return base_path() . '/' . trim("$lang/$page", '/') . '/';
+}
+/** La même page dans la version HTML : index.html pour l’accueil, puis pages/fr/services.html, pages/ar/accueil.html… */
+function html_file(string $page, string $lang): string
+{
+    return $page === '' && $lang === config('default_lang') ? 'index.html' : "pages/$lang/" . ($page ?: 'accueil') . '.html';
 }
 /** Fichier public, avec sa date : le navigateur recharge dès qu’il change. Scripts et polices gardent une adresse unique, partagée avec les modules et la feuille de style. */
 function asset(string $file): string
@@ -173,6 +179,9 @@ function dispatch(string $path): void
     if ($path === 'robots.txt') { header('Content-Type: text/plain'); echo "User-agent: *\nDisallow: /admin/\nSitemap: " . dirname(rtrim(absolute('', 'fr'), '/')) . "/sitemap.xml\n"; return; }
     if ($path === 'api/devis') { receive_quote(); return; }
     if ($path === 'admin' || str_starts_with($path, 'admin/')) { require __DIR__ . '/admin/admin.php'; admin(trim(substr($path, 5), '/')); return; }
+    // index.html et pages/ servent sans PHP ; ici, leurs adresses mènent aux pages vivantes
+    if ($path === 'index.html') redirect(Ctx::$lang . '/', 302);
+    if (preg_match('#^pages/(ar|fr)/([a-z/-]+)\.html$#', $path, $m)) redirect("$m[1]/" . ($m[2] === 'accueil' ? '' : "$m[2]/"), 302);
     // anciennes adresses du site
     if (preg_match('#^(ar|fr)/expertises(/.*)?$#', $path, $m)) redirect("$m[1]/services" . ($m[2] ?? '') . '/', 301);
     if (preg_match('#^(ar|fr)/(implantations|atelier|demo.*)$#', $path, $m)) redirect("$m[1]/" . ($m[2] === 'atelier' ? 'services/atelier/' : ($m[2] === 'implantations' ? 'contact/' : '')), 301);

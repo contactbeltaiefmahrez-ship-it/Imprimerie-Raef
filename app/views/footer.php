@@ -16,6 +16,6 @@
         <li><a class="link" href="<?= url('devis') ?>"><?= t('ui.quote') ?></a></li>
       </ul>
     </div>
-    <p class="end"><small>© <?= date('Y') ?> <?= e(tr(config('name'))) ?>. <?= t('footer.rights') ?>.</small><a class="link" href="#main" data-up><?= t('footer.top') ?></a></p>
+    <p class="end"><small>© <span data-year><?= date('Y') ?></span> <?= e(tr(config('name'))) ?>. <?= t('footer.rights') ?>.</small><a class="link" href="#main" data-up><?= t('footer.top') ?></a></p>
   </div>
 </footer>
